@@ -1,5 +1,7 @@
 // Editor.jsx — Text input pane
 
+import { PenLine } from 'lucide-react'
+
 export default function Editor({ text, setText }) {
   const words = text.trim() ? text.trim().split(/\s+/).length : 0
   const lines = text.split('\n').length
@@ -8,7 +10,7 @@ export default function Editor({ text, setText }) {
   return (
     <div className="editor-wrap">
       <div className="editor-topbar">
-        <span className="editor-icon">✏️</span>
+        <span className="editor-icon"><PenLine size={16} /></span>
         <span className="editor-title">Write Your Text</span>
         <div className="editor-stats">
           <span>{words} <em>words</em></span>

@@ -1,7 +1,9 @@
 // Toolbar.jsx — Settings + export
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { exportToPDF } from '../utils/pdfExport'
+import { Download } from 'lucide-react'
 
 const FONTS = [
   { value: 'Caveat',               label: 'Caveat — casual' },
@@ -47,13 +49,13 @@ export default function Toolbar({ settings, updateSettings, pageCanvasRefs, text
   return (
     <header className="toolbar">
       {/* Brand */}
-      <div className="brand">
+      <Link to="/" className="brand">
         <span className="brand-icon">✍︎</span>
         <div>
-          <div className="brand-name">YouWriterAI</div>
+          <div className="brand-name">YouWriteAI</div>
           <div className="brand-phase">AI-Powered Handwriting</div>
         </div>
-      </div>
+      </Link>
 
       <div className="toolbar-divider" />
 
@@ -153,9 +155,9 @@ export default function Toolbar({ settings, updateSettings, pageCanvasRefs, text
         disabled={exporting}
       >
         {exporting ? (
-          <><span className="spinner" /> Generating…</>
+          <><span className="spinner" /> Generating...</>
         ) : (
-          <>⬇ Export PDF</>
+          <><Download size={16} /> Export PDF</>
         )}
       </button>
     </header>

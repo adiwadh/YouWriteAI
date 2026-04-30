@@ -1,9 +1,10 @@
-// App.jsx — Root component
+// WriterApp.jsx — Main handwriting application
 
 import { useState, useRef, useCallback } from 'react'
-import Editor from './components/Editor'
-import Preview from './components/Preview'
-import Toolbar from './components/Toolbar'
+import { Link } from 'react-router-dom'
+import Editor from './Editor'
+import Preview from './Preview'
+import Toolbar from './Toolbar'
 
 const SAMPLE = `Chapter 4 — The Nervous System
 
@@ -27,7 +28,7 @@ Reflex arcs bypass the brain entirely! Sensory neuron → spinal cord → motor 
 
 *Remember to revise the diagram of a motor neuron for Thursday's practical.*`
 
-export default function App() {
+export default function WriterApp() {
   const [text, setText] = useState(SAMPLE)
   const [settings, setSettings] = useState({
     font:           'Caveat',
@@ -47,10 +48,6 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="app-header">
-        <h1>YouWriterAI</h1>
-        <p>Transform your text into beautiful handwritten notes with AI</p>
-      </header>
       <Toolbar
         settings={settings}
         updateSettings={updateSettings}
