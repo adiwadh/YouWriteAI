@@ -1,6 +1,7 @@
 // Preview.jsx — Renders handwriting to canvas pages
 
 import { useEffect, useRef, useState } from 'react'
+import { Eye } from 'lucide-react'
 import { renderPage, CANVAS_W, CANVAS_H } from '../utils/renderer'
 
 export default function Preview({ text, settings, pageCanvasRefs }) {
@@ -61,13 +62,22 @@ export default function Preview({ text, settings, pageCanvasRefs }) {
   return (
     <div className="preview-wrap">
       <div className="preview-header">
-        <span className="preview-label">AI Handwriting Preview</span>
+        <span className="preview-label">
+          <Eye size={14} />
+          <span>Preview</span>
+        </span>
         <span className="preview-status">
-          {rendering
-            ? <span className="status-dot rendering" />
-            : <span className="status-dot ready" />
-          }
-          {rendering ? 'Rendering…' : `${totalPages} page${totalPages !== 1 ? 's' : ''}`}
+          {rendering ? (
+            <>
+              <span className="status-dot rendering" />
+              <span>Rendering...</span>
+            </>
+          ) : (
+            <>
+              <span className="status-dot ready" />
+              <span>{totalPages} {totalPages === 1 ? 'page' : 'pages'}</span>
+            </>
+          )}
         </span>
       </div>
 
